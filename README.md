@@ -21,7 +21,7 @@ Spec 见 [.scratch/cloud-backup/spec.md](.scratch/cloud-backup/spec.md)。
 dotnet test PlayniteCloudBackup.slnx
 ```
 
-打包：`dotnet build` 后将 `src/PlayniteCloudBackup/bin/Debug/net48/` 整个目录压缩为 zip，在 Playnite "Addons → Install from file" 安装。
+打包：`dotnet build -c Release` 后把 `src/PlayniteCloudBackup/bin/Release/net48/` 下的 dll 与 `extension.yaml` 压成 zip，改后缀为 `.pext`，在 Playnite "Addons → Install from file" 安装。Windows 自带的 `tar.exe -a` 按后缀选格式，直接写 `.pext` 会得到 tar 而非 zip，须先输出 `.zip` 再改名。
 
 ## Notes
 
