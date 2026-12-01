@@ -29,4 +29,4 @@ dotnet test PlayniteCloudBackup.slnx
 - WebDAV 密码 / S3 SecretKey 使用 Windows DPAPI（CurrentUser）加密后落盘，不保存明文；设置页为 PasswordBox，重新打开不回显，保存时不清空原值。
 - 退出时的同步最多阻塞 60 秒等待上传完成；超时任务被终止。
 - 已知限制：切换后端后远端历史不共享（各自独立命名空间）；WebDAV/S3 适配层无真实服务集成测试（核心编排逻辑由 fake 驱动的单元测试覆盖）；WebDAV 服务器返回非标准日期时轮转按文件名排序兜底。
-- SDK 引用 `PlayniteSDK` NuGet 包（6.19.0）；在 Playnite 10.x 中运行。
+- SDK 引用 `PlayniteSDK` NuGet 包 6.15.0，与 Playnite 10.x 自带 `Playnite.SDK.dll` 的程序集版本一致；引用更高的 SDK 版本会在加载时被拒绝，日志报 `Plugin doesn't support current version of Playnite SDK`。

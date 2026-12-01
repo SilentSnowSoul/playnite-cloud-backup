@@ -9,7 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PlayniteSDK" Version="6.19.0" ExcludeAssets="runtime" />
+    <!-- Playnite rejects plugins built against an SDK newer than its bundled one. -->
+    <PackageReference Include="PlayniteSDK" Version="6.15.0" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
