@@ -29,7 +29,7 @@ namespace PlayniteCloudBackup.Core
         public InvalidBackupException(string message, Exception inner) : base(message, inner) { }
     }
 
-    /// 下载并校验云端备份，生成 Playnite 原生还原 options JSON 与启动参数。
+    /// Downloads and verifies a cloud backup, then builds the native Playnite restore options JSON and launch args.
     public sealed class RestoreCoordinator
     {
         private readonly IBackupStore store;
@@ -46,7 +46,7 @@ namespace PlayniteCloudBackup.Core
             await store.DownloadAsync(entry.Name, zipPath, ct);
             if (entry.Size > 0 && new FileInfo(zipPath).Length != entry.Size)
             {
-                throw new InvalidBackupException("下载的备份大小与远端不一致: " + entry.Name);
+                throw new InvalidBackupException("Downloaded backup size does not match remote: " + entry.Name);
             }
 
             ValidateBackupZip(zipPath);
@@ -75,12 +75,12 @@ namespace PlayniteCloudBackup.Core
                 using var archive = ZipFile.OpenRead(zipPath);
                 if (archive.Entries.Count == 0)
                 {
-                    throw new InvalidBackupException("备份 zip 为空: " + zipPath);
+                    throw new InvalidBackupException("Backup zip is empty: " + zipPath);
                 }
             }
             catch (InvalidDataException e)
             {
-                throw new InvalidBackupException("备份 zip 无法读取: " + zipPath, e);
+                throw new InvalidBackupException("Backup zip is unreadable: " + zipPath, e);
             }
         }
 

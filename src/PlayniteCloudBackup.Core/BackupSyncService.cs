@@ -19,7 +19,7 @@ namespace PlayniteCloudBackup.Core
         public IList<string> Deleted { get; } = new List<string>();
     }
 
-    /// 同步 autoBackup 产物目录到云端并按保留数量轮转删除最旧备份。
+    /// Syncs the autoBackup output dir to the cloud and rotates out the oldest backups beyond the retention count.
     public sealed class BackupSyncService
     {
         private readonly IBackupStore store;

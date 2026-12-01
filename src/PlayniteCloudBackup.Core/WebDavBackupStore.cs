@@ -13,7 +13,7 @@ using System.Xml.Linq;
 
 namespace PlayniteCloudBackup.Core
 {
-    /// 基于 HttpClient 的 WebDAV 存储实现，远端为 baseUrl/remoteDir/ 下扁平 zip 列表。
+    /// HttpClient-based WebDAV store; the remote is a flat zip list under baseUrl/remoteDir/.
     public sealed class WebDavBackupStore : IBackupStore
     {
         private static readonly XNamespace Dav = "DAV:";

@@ -1,15 +1,15 @@
 <Window x:Class="PlayniteCloudBackup.RestoreWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="从云端还原"
+        Title="Restore from cloud"
         Width="480" Height="360"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">
     <DockPanel Margin="10">
-        <TextBlock DockPanel.Dock="Top" Text="选择要还原的备份（最新在前）：" Margin="0,0,0,8"/>
+        <TextBlock DockPanel.Dock="Top" Text="Pick a backup to restore (newest first):" Margin="0,0,0,8"/>
         <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
-            <Button DockPanel.Dock="Right" Content="取消" Width="80" IsCancel="True"/>
-            <Button DockPanel.Dock="Right" Content="还原" Width="80" Margin="0,0,8,0" IsDefault="True" Click="OnRestore"/>
+            <Button DockPanel.Dock="Right" Content="Cancel" Width="80" IsCancel="True"/>
+            <Button DockPanel.Dock="Right" Content="Restore" Width="80" Margin="0,0,8,0" IsDefault="True" Click="OnRestore"/>
         </DockPanel>
         <ListBox x:Name="EntriesList"
                  MouseDoubleClick="OnEntryDoubleClick"

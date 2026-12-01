@@ -12,7 +12,7 @@ namespace PlayniteCloudBackup.Core
         public DateTime LastModifiedUtc { get; set; }
     }
 
-    /// 统一的云备份存储接口，远端为扁平的 zip 列表。
+    /// Unified cloud backup store interface; the remote is a flat list of zips.
     public interface IBackupStore
     {
         Task<IReadOnlyList<CloudBackupEntry>> ListAsync(CancellationToken ct = default);

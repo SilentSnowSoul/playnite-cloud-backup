@@ -89,18 +89,18 @@ namespace PlayniteCloudBackup
             var store = plugin.CreateStore();
             if (store == null)
             {
-                plugin.Api.Dialogs.ShowErrorMessage("请先填写完整的后端配置。", "Playnite Cloud Backup");
+                plugin.Api.Dialogs.ShowErrorMessage("Fill in the complete backend configuration first.", "Playnite Cloud Backup");
                 return;
             }
 
             try
             {
                 var count = store.ListAsync().GetAwaiter().GetResult().Count;
-                plugin.Api.Dialogs.ShowMessage($"连接成功，云端当前有 {count} 个备份。", "Playnite Cloud Backup");
+                plugin.Api.Dialogs.ShowMessage($"Connection OK. {count} backups in the cloud.", "Playnite Cloud Backup");
             }
             catch (Exception e)
             {
-                plugin.Api.Dialogs.ShowErrorMessage("连接失败: " + e.Message, "Playnite Cloud Backup");
+                plugin.Api.Dialogs.ShowErrorMessage("Connection failed: " + e.Message, "Playnite Cloud Backup");
             }
         }
 
@@ -109,7 +109,7 @@ namespace PlayniteCloudBackup
             errors = new List<string>();
             if (Settings.RetentionCount < 1)
             {
-                errors.Add("云端保留数量至少为 1。");
+                errors.Add("Cloud retention count must be at least 1.");
             }
 
             return errors.Count == 0;

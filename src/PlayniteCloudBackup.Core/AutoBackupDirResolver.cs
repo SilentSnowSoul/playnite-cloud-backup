@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace PlayniteCloudBackup.Core
 {
-    /// 解析 Playnite 主配置中的 AutoBackupDir，缺失或不可解析时回退默认目录。
+    /// Resolves AutoBackupDir from the Playnite main config, falling back to the default dir when missing or unparsable.
     public static class AutoBackupDirResolver
     {
         private static readonly Regex DirField = new Regex("\"AutoBackupDir\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);

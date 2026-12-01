@@ -10,7 +10,7 @@ using Amazon.S3.Model;
 
 namespace PlayniteCloudBackup.Core
 {
-    /// S3 兼容存储实现，key 为 prefix/name 扁平结构，自定义 endpoint 时用 path-style。
+    /// S3-compatible store; keys are flat prefix/name paths, path-style when a custom endpoint is set.
     public sealed class S3BackupStore : IBackupStore
     {
         private readonly IAmazonS3 s3;

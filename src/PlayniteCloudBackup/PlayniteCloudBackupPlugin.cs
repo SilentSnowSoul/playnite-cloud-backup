@@ -153,7 +153,7 @@ namespace PlayniteCloudBackup
                 }
                 catch
                 {
-                    // 读取失败时尝试下一个候选路径
+                    // fall through to the next candidate path
                 }
             }
 
@@ -197,7 +197,7 @@ namespace PlayniteCloudBackup
                 logger.Error(e, $"Cloud backup sync ({trigger}) failed.");
                 api.Notifications.Add(new NotificationMessage(
                     "playnite_cloud_backup_sync_error",
-                    "云端备份同步失败，详见 playnite.log。",
+                    "Cloud backup sync failed. See playnite.log for details.",
                     NotificationType.Error));
             }
         }
@@ -209,14 +209,14 @@ namespace PlayniteCloudBackup
                 var store = CreateStore();
                 if (store == null)
                 {
-                    api.Dialogs.ShowErrorMessage("请先在插件设置中配置 WebDAV 或 S3 存储。", "Playnite Cloud Backup");
+                    api.Dialogs.ShowErrorMessage("Configure WebDAV or S3 storage in the plugin settings first.", "Playnite Cloud Backup");
                     return;
                 }
 
                 var entries = (await store.ListAsync()).OrderByDescending(e => e.LastModifiedUtc).ToList();
                 if (entries.Count == 0)
                 {
-                    api.Dialogs.ShowMessage("云端没有可用的备份。", "Playnite Cloud Backup");
+                    api.Dialogs.ShowMessage("No backups available in the cloud.", "Playnite Cloud Backup");
                     return;
                 }
 
@@ -227,7 +227,7 @@ namespace PlayniteCloudBackup
                 }
 
                 if (api.Dialogs.ShowMessage(
-                        $"将下载 {window.Selected.Name} 并重启 Playnite 执行还原（全部项目）。继续？",
+                        $"Download {window.Selected.Name} and restart Playnite to restore (all items). Continue?",
                         "Playnite Cloud Backup",
                         System.Windows.MessageBoxButton.YesNo) != System.Windows.MessageBoxResult.Yes)
                 {
@@ -252,7 +252,7 @@ namespace PlayniteCloudBackup
             catch (Exception e)
             {
                 logger.Error(e, "Cloud restore failed.");
-                api.Dialogs.ShowErrorMessage("云端还原失败，详见 playnite.log。", "Playnite Cloud Backup");
+                api.Dialogs.ShowErrorMessage("Cloud restore failed. See playnite.log for details.", "Playnite Cloud Backup");
             }
         }
 
