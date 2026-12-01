@@ -132,6 +132,34 @@ namespace PlayniteCloudBackup
             return new WebDavBackupStore(s.WebDavUrl, s.WebDavDir, s.WebDavUser, s.WebDavPass);
         }
 
+        internal string ResolveAutoBackupDir()
+        {
+            var fallback = Path.Combine(api.Paths.ConfigurationPath, "Backup");
+            var candidates = new[]
+            {
+                Path.Combine(api.Paths.ApplicationPath, "config.json"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Playnite", "config.json")
+            };
+            foreach (var cfg in candidates)
+            {
+                if (!File.Exists(cfg))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    return AutoBackupDirResolver.Resolve(File.ReadAllText(cfg), fallback);
+                }
+                catch
+                {
+                    // 读取失败时尝试下一个候选路径
+                }
+            }
+
+            return fallback;
+        }
+
         private void SyncSafe(string trigger)
         {
             try
@@ -142,9 +170,11 @@ namespace PlayniteCloudBackup
                     return;
                 }
 
+                var backupDir = ResolveAutoBackupDir();
+                logger.Info($"Cloud backup ({trigger}) source dir: {backupDir}");
                 var service = new BackupSyncService(store, new BackupSyncOptions
                 {
-                    AutoBackupDir = Path.Combine(api.Paths.ConfigurationPath, "Backup"),
+                    AutoBackupDir = backupDir,
                     RetentionCount = settings.Settings.RetentionCount
                 });
                 var result = service.SyncAsync().GetAwaiter().GetResult();
