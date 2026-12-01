@@ -2,7 +2,7 @@ name: Publish on Version Change
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - "src/PlayniteCloudBackup/extension.yaml"
 
