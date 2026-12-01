@@ -74,7 +74,7 @@ jobs:
           New-Item -ItemType Directory dist | Out-Null
           $out = "src/PlayniteCloudBackup/bin/Release/net48"
           Get-ChildItem $out -File | Where-Object Name -notmatch '\.pdb$' | Compress-Archive -DestinationPath dist/PlayniteCloudBackup.zip
-          Move-Item dist/PlayniteCloudBackup.zip ("dist/PlayniteCloudBackup_" + $env.VERSION.Substring(1) + ".pext")
+          Move-Item dist/PlayniteCloudBackup.zip ("dist/PlayniteCloudBackup_" + $env:VERSION.Substring(1) + ".pext")
       - name: Create release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
