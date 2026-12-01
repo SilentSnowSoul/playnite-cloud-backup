@@ -1,32 +1,30 @@
 # Playnite Cloud Backup
 
-将 Playnite 原生 autoBackup 产物自动同步到 WebDAV / S3 兼容云端，并支持从云端选点还原（走 Playnite 原生还原机制）。
+A Playnite plugin that uploads Playnite's automatic backups to WebDAV / S3-compatible cloud storage and restores them from the cloud.
 
-Spec 见 [.scratch/cloud-backup/spec.md](.scratch/cloud-backup/spec.md)。
+## Purpose
+
+Playnite's built-in auto backup stays on one machine. If the disk dies, the backup dies with it. This plugin uploads every new backup zip to your own cloud storage, keeps the latest N files, and restores any of them when you switch machines or roll back.
+
+## Install
+
+1. Download the `.pext` file from [Releases](https://github.com/SilentSnowSoul/playnite-cloud-backup/releases).
+2. In Playnite, open Add-ons → Install from a file, and pick the file.
+3. Open the plugin settings and fill in your WebDAV or S3 address and credentials. Click "Test connection" to verify.
+4. Make sure Playnite's own auto backup is enabled in Playnite settings. The plugin only uploads backups that Playnite generates; it does not create backups itself.
+
+Requires Playnite 10.x.
 
 ## How it works
 
-- 上传：插件在 Playnite 启动与退出时扫描 `%ConfigRoot%/Backup`（autoBackup 默认目录），把云端缺失的 zip 上传，并按保留数量删除最旧远端备份。
-- 还原：主菜单 "Playnite Cloud Backup → 从云端还原..." 列出云端备份，下载校验后生成原生 `BackupRestoreOptions` JSON，以 `Playnite.DesktopApp.exe --restorebackup <json>` 触发：运行中的实例会经 IPC 接管并自行重启执行还原，全程不直接写库。
+- Playnite generates backup zips on its own schedule. The plugin only ships them; it never packs a backup itself.
+- The plugin syncs once on Playnite startup and once on exit: it uploads zips that are missing from the cloud, then deletes the oldest cloud backups beyond the retention count.
+- Restore uses Playnite's native mechanism: the plugin downloads the zip from the cloud and restarts Playnite, which performs the restore itself. The plugin never touches the database.
+- WebDAV password / S3 secret key are encrypted with Windows DPAPI before they are stored. No plaintext on disk.
 
-## Layout
+## Usage
 
-- `src/PlayniteCloudBackup.Core` — 存储接口 `IBackupStore`、同步服务、还原协调器、WebDAV/S3 实现（netstandard2.0 + net48）
-- `src/PlayniteCloudBackup` — Playnite 插件（net48，WPF 设置界面 + 还原窗口）
-- `tests/PlayniteCloudBackup.Core.Tests` — xunit 测试（同步 4 例、还原 5 例、WebDAV PROPFIND 解析 1 例）
-
-## Build & test
-
-```
-dotnet test PlayniteCloudBackup.slnx
-```
-
-打包：`dotnet build -c Release` 后把 `src/PlayniteCloudBackup/bin/Release/net48/` 下的 dll 与 `extension.yaml` 压成 zip，改后缀为 `.pext`，在 Playnite "Addons → Install from file" 安装。Windows 自带的 `tar.exe -a` 按后缀选格式，直接写 `.pext` 会得到 tar 而非 zip，须先输出 `.zip` 再改名。包内不得含 `Playnite.SDK.dll`，否则 Playnite 会拒绝安装；构建输出已不再复制它。
-
-## Notes
-
-- 还原写 `%ConfigRoot%/restoreBackup.json`（原生动作文件）并通过第二实例 IPC 触发运行中实例自行重启执行原生还原，全程不直接写库；还原项固定为全部六项。
-- WebDAV 密码 / S3 SecretKey 使用 Windows DPAPI（CurrentUser）加密后落盘，不保存明文；设置页为 PasswordBox，重新打开不回显，保存时不清空原值。
-- 退出时的同步最多阻塞 60 秒等待上传完成；超时任务被终止。
-- 已知限制：切换后端后远端历史不共享（各自独立命名空间）；WebDAV/S3 适配层无真实服务集成测试（核心编排逻辑由 fake 驱动的单元测试覆盖）；WebDAV 服务器返回非标准日期时轮转按文件名排序兜底。
-- SDK 引用 `PlayniteSDK` NuGet 包 6.15.0，与 Playnite 10.x 自带 `Playnite.SDK.dll` 的程序集版本一致；引用更高的 SDK 版本会在加载时被拒绝，日志报 `Plugin doesn't support current version of Playnite SDK`。
+- **Auto sync** is on by default. After setup, it just works: one sync on startup, one on exit. The exit sync waits at most 60 seconds.
+- **Restore from cloud**: main menu → Playnite Cloud Backup → Restore from cloud... Pick a backup, download it, and follow the restart prompt.
+- **Retention count**: change it in the plugin settings. Default is 5.
+- **Auto sync** can be turned off in the plugin settings.

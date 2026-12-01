@@ -69,7 +69,7 @@ namespace PlayniteCloudBackup
             yield return new MainMenuItem
             {
                 MenuSection = "@Playnite Cloud Backup",
-                Description = "从云端还原...",
+                Description = "Restore from cloud...",
                 Action = (actionArgs) => RestoreFromCloud()
             };
         }
