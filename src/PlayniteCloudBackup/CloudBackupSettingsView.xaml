@@ -1,0 +1,45 @@
+<UserControl x:Class="PlayniteCloudBackup.CloudBackupSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="520">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <Button Content="测试连接" Width="90" HorizontalAlignment="Left" Margin="0,0,0,8" Click="OnTestConnection"/>
+            <TextBlock Text="存储后端：" Margin="0,4"/>
+            <ComboBox SelectedValue="{Binding Settings.Backend}" SelectedValuePath="Content">
+                <ComboBoxItem Content="WebDav"/>
+                <ComboBoxItem Content="S3"/>
+            </ComboBox>
+
+            <TextBlock Text="WebDAV 地址（如 https://dav.example.com/dav）：" Margin="0,10,0,4"/>
+            <TextBox Text="{Binding Settings.WebDavUrl}"/>
+            <TextBlock Text="WebDAV 远端目录：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.WebDavDir}"/>
+            <TextBlock Text="WebDAV 用户名：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.WebDavUser}"/>
+            <TextBlock Text="WebDAV 密码：" Margin="0,4"/>
+            <PasswordBox x:Name="WebDavPassBox" LostFocus="OnWebDavPassChanged"/>
+
+            <TextBlock Text="S3 Endpoint（AWS 留空）：" Margin="0,10,0,4"/>
+            <TextBox Text="{Binding Settings.S3Endpoint}"/>
+            <TextBlock Text="S3 Region：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.S3Region}"/>
+            <TextBlock Text="S3 Bucket：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.S3Bucket}"/>
+            <TextBlock Text="S3 Prefix：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.S3Prefix}"/>
+            <TextBlock Text="S3 AccessKey：" Margin="0,4"/>
+            <TextBox Text="{Binding Settings.S3AccessKey}"/>
+            <TextBlock Text="S3 SecretKey：" Margin="0,4"/>
+            <PasswordBox x:Name="S3SecretBox" LostFocus="OnS3SecretChanged"/>
+
+            <TextBlock Text="云端保留数量：" Margin="0,10,0,4"/>
+            <TextBox Text="{Binding Settings.RetentionCount}"/>
+            <TextBlock Text="退出/启动时自动同步备份：" Margin="0,10,0,4"/>
+            <CheckBox IsChecked="{Binding Settings.EnableAutoSync}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

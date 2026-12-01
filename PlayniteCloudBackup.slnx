@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/PlayniteCloudBackup.Core/PlayniteCloudBackup.Core.csproj" />
+  <Project Path="src/PlayniteCloudBackup/PlayniteCloudBackup.csproj" />
+  <Project Path="tests/PlayniteCloudBackup.Core.Tests/PlayniteCloudBackup.Core.Tests.csproj" />
+</Solution>
