@@ -38,6 +38,14 @@ namespace PlayniteCloudBackup.Core
                 }
 
                 i++;
+                if (value[i] == 'u' && i + 4 < value.Length
+                    && uint.TryParse(value.Substring(i + 1, 4), System.Globalization.NumberStyles.HexNumber, null, out var code))
+                {
+                    sb.Append((char)code);
+                    i += 4;
+                    continue;
+                }
+
                 sb.Append(value[i] switch
                 {
                     '"' => '"',

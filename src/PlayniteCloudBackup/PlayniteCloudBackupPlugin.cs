@@ -172,6 +172,10 @@ namespace PlayniteCloudBackup
 
                 var backupDir = ResolveAutoBackupDir();
                 logger.Info($"Cloud backup ({trigger}) source dir: {backupDir}");
+                if (!Directory.Exists(backupDir) || Directory.GetFiles(backupDir, "*.zip").Length == 0)
+                {
+                    logger.Warn($"Cloud backup ({trigger}) no backup zips found in {backupDir}; check Playnite auto backup settings.");
+                }
                 var service = new BackupSyncService(store, new BackupSyncOptions
                 {
                     AutoBackupDir = backupDir,

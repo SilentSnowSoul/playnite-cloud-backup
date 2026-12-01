@@ -8,8 +8,14 @@ public class AutoBackupDirResolverTests
     public void Resolves_dir_from_config_and_unescapes_windows_path()
     {
         const string json = "{ \"AutoBackupDir\": \"D:\\\\games\\\\Backup\", \"AutoBackupEnabled\": true }";
-        var resolved = AutoBackupDirResolver.Resolve(json, @"C:\default\Backup");
-        Assert.Equal(@"D:\games\Backup", resolved);
+        Assert.Equal(@"D:\games\Backup", AutoBackupDirResolver.Resolve(json, @"C:\default\Backup"));
+    }
+
+    [Fact]
+    public void Resolves_non_ascii_path_from_unicode_escapes()
+    {
+        const string json = "{ \"AutoBackupDir\": \"D:\\\\games\u6e38\u620f\" }";
+        Assert.Equal("D:\\games\u6e38\u620f", AutoBackupDirResolver.Resolve(json, @"C:\default\Backup"));
     }
 
     [Fact]
@@ -20,7 +26,14 @@ public class AutoBackupDirResolverTests
     }
 
     [Fact]
-    public void Falls_back_when_config_is_invalid()
+    public void Falls_back_when_field_is_null_literal()
+    {
+        const string json = "{ \"AutoBackupDir\": null }";
+        Assert.Equal(@"C:\default\Backup", AutoBackupDirResolver.Resolve(json, @"C:\default\Backup"));
+    }
+
+    [Fact]
+    public void Falls_back_when_config_invalid_or_empty()
     {
         Assert.Equal(@"C:\default\Backup", AutoBackupDirResolver.Resolve("not json", @"C:\default\Backup"));
         Assert.Equal(@"C:\default\Backup", AutoBackupDirResolver.Resolve("", @"C:\default\Backup"));
